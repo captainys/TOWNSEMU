@@ -1682,7 +1682,7 @@ public:
 
 	State state;
 
-#ifdef YS_LITTLE_ENDIAN
+#if defined(YS_LITTLE_ENDIAN) && defined(_MSC_VER)
 	#define INT_LOW_WORD(i) (*((uint16_t *)&(i)))
 	#define INT_LOW_BYTE(i) (((unsigned char *)&(i))[0])
 	#define INT_SECOND_BYTE(i) (((unsigned char *)&(i))[1])
