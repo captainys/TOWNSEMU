@@ -195,6 +195,14 @@ void FsOpenWindow(const FsOpenWindowOption &opt)
 							  ysXVis->visual,
 					                  CWEventMask|CWBorderPixel|CWColormap,&swa);
 
+
+					XSizeHints szHints;
+					szHints.flags=USSize|USPosition;
+					szHints.width=sizX;
+					szHints.height=sizY;
+					XSetWMNormalHints(ysXDsp,ysXWnd,&szHints);
+
+
 					printf("Created Window.\n");
 
 					ysXWid=sizX;
@@ -215,7 +223,8 @@ void FsOpenWindow(const FsOpenWindowOption &opt)
 					XMapWindow(ysXDsp,ysXWnd);
 
 					// Memo: XCreateWindow probably ignore lupX and lupY.  Window must be moved here.
-					ForceMoveWindow(ysXDsp,ysXWnd,lupX,lupY);
+					// Hope size hints unnecessitate this.
+					// ForceMoveWindow(ysXDsp,ysXWnd,lupX,lupY);
 					// ForceMoveWindow may have failed to place the window, but let's at least reset lupX and lupY.
 					ysXlupX=lupX;
 					ysXlupY=lupY;
